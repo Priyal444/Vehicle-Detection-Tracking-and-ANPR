@@ -1,4 +1,4 @@
-This submission contains the complete codebase for a vehicle detection, tracking, and ANPR system. The code is provided in a single .zip file, which includes all necessary scripts, configuration files, and a sample output directory. The results are presented in an annotated video, a detailed per-frame CSV file, and a JSON summary.
+This project contains the complete codebase for a vehicle detection, tracking, and ANPR system. The code is provided in a single .zip file, which includes all necessary scripts, configuration files, and a sample output directory. The results are presented in an annotated video, a detailed per-frame CSV file, and a JSON summary.
 
 Dataset:
 The system was developed and tested using a traffic video from Kaggle:
@@ -82,5 +82,6 @@ license_plate_detector.pt  (for license plate detection): https://github.com/Muh
 Edit config.yaml to adjust thresholds and parameters for your environment.
 
 Run the pipeline:
+
 
 python main.py --config config.yaml
