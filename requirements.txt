@@ -1,0 +1,9 @@
+ultralytics>=8.0.0
+opencv-python
+numpy
+pandas
+pyyaml
+deep_sort_realtime
+tqdm
+pillow
+easyocr

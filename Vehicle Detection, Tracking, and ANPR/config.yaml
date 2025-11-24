@@ -1,0 +1,45 @@
+input_video: "Traffic Control CCTV.mp4"
+output_dir: "outputs"
+
+detector:
+  model: "yolov8n.pt"
+  conf_thres: 0.25
+  iou_thres: 0.45
+  # Classes 2: car, 3: motorcycle, 5: bus, 7: truck
+  classes: [2, 3, 5, 7]
+
+tracker:
+  max_age: 30
+  n_init: 3
+
+classification_on_crops: false
+speed_estimation:
+  enabled: false
+  px_to_m: 0.05
+
+lane_definitions:
+  lanes:
+    - name: lane_1
+      polygon: [[100, 200], [400, 200], [400, 400], [100, 400]]
+
+anpr:
+  enabled: true
+  # Change this line! Use a model specifically for license plates.
+  detector_model: "license_plate_detector.pt"
+  min_det_conf: 0.4
+  ocr_engine: "easyocr"
+  ocr_params:
+    languages: ['en']
+    allowlist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  voting_window: 9
+  min_votes: 3
+  min_ocr_conf: 0.5
+  region_regex: "^[A-Z0-9-]{4,10}$"
+  preprocess:
+    use_clahe: true
+    denoise: true
+
+save_video: true
+save_csv: true
+save_json: true
+visualize: true
